@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use ecg-hw-stress in your research, please cite it using the metadata below."
+title: "ecg-hw-stress"
+type: software
+version: "0.1.0"
+date-released: 2026-12-25
+license: MIT
+repository-code: "https://github.com/Kyoto0-0/ecg-hw-stress"
+url: "https://github.com/Kyoto0-0/ecg-hw-stress"
+abstract: "Physically accurate 12-lead clinic ECG hardware faults and Einthoven electrode reversals benchmark for (12, T) NumPy arrays."
+keywords:
+  - ecg
+  - biomedical-ai
+  - robustness
+  - calibration
+  - benchmark
+authors:
+  - given-names: "Shaik Amanath"
+    family-names: "Basha"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"

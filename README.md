@@ -1,18 +1,16 @@
 # ecg-hw-stress
 
-A lightweight, pure NumPy/SciPy Python package for simulating physically accurate
-12-lead clinic ECG hardware faults and Einthoven electrode reversals on standard
-`(12, T)` arrays in PTB-XL lead order:
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
 
-`[I, II, III, aVR, aVL, aVF, V1, V2, V3, V4, V5, V6]` at `fs=500 Hz` (millivolts).
+`ecg-hw-stress` benchmarks 12-lead ECG models across 19 physically grounded acquisition/hardware faults and exact Einthoven electrode reversals on `(12, T)` millivolt arrays in PTB-XL lead order (`[I, II, III, aVR, aVL, aVF, V1, V2, V3, V4, V5, V6]`, `fs=500 Hz`).
 
 ## Installation
 
 ```bash
-pip install -e .
+pip install git+https://github.com/Kyoto0-0/ecg-hw-stress.git
 ```
 
-To include test dependencies:
+For local development and running the physics verification suite:
 
 ```bash
 pip install -e ".[dev]"
@@ -30,33 +28,53 @@ faulted = apply_fault(ecg, "swap_la_ra", seed=0)
 results = {name: apply_fault(ecg, name, seed=0) for name in BENCHMARK_SUITE}
 ```
 
-## Modules
+## Benchmark Suite (19 Faults)
 
-### `reversals.py` — Exact Einthoven linear-algebra transforms
+| Regime | Fault Name | Description |
+| --- | --- | --- |
+| Reference | `clean` | Unmodified validated `(12, T)` copy |
+| Regime 1: Acquisition & Filter Faults | `filter_monitor_causal_0p5_40` | Causal Butterworth SOS bandpass, `0.5–40 Hz` (bedside monitor) |
+| Regime 1: Acquisition & Filter Faults | `filter_monitor_zerophase_0p5_40` | Zero-phase Butterworth SOS bandpass, `0.5–40 Hz` |
+| Regime 1: Acquisition & Filter Faults | `filter_edge_causal_0p5_50` | Causal Butterworth SOS bandpass, `0.5–50 Hz` (edge AI) |
+| Regime 1: Acquisition & Filter Faults | `filter_edge_zerophase_0p5_50` | Zero-phase Butterworth SOS bandpass, `0.5–50 Hz` |
+| Regime 1: Acquisition & Filter Faults | `downsample_100hz` | Polyphase downsample to `100 Hz` and reconstruct to `500 Hz` |
+| Regime 1: Acquisition & Filter Faults | `downsample_50hz` | Polyphase downsample to `50 Hz` and reconstruct to `500 Hz` |
+| Regime 1: Acquisition & Filter Faults | `adc_8bit` | Symmetric `±5.0 mV` clipping + uniform 8-bit ADC quantization |
+| Regime 1: Acquisition & Filter Faults | `adc_6bit` | Symmetric `±5.0 mV` clipping + uniform 6-bit ADC quantization |
+| Regime 1: Acquisition & Filter Faults | `mains_50hz_10db` | 50 Hz powerline hum calibrated to `10 dB` per-lead SNR |
+| Regime 1: Acquisition & Filter Faults | `mains_50hz_0db` | 50 Hz powerline hum calibrated to `0 dB` per-lead SNR |
+| Regime 1: Acquisition & Filter Faults | `mains_50hz_neg5db` | 50 Hz powerline hum calibrated to `-5 dB` per-lead SNR |
+| Regime 1: Acquisition & Filter Faults | `baseline_wander_5db` | Multi-sinusoid respiratory drift (`0.15–0.35 Hz`) at `5 dB` SNR |
+| Regime 1: Acquisition & Filter Faults | `baseline_wander_0db` | Multi-sinusoid respiratory drift (`0.15–0.35 Hz`) at `0 dB` SNR |
+| Regime 1: Acquisition & Filter Faults | `baseline_wander_neg5db` | Multi-sinusoid respiratory drift (`0.15–0.35 Hz`) at `-5 dB` SNR |
+| Regime 2: Electrode Reversals | `swap_la_ra` | `I -> -I`, `II <-> III`, `aVR <-> aVL`, `aVF` & `V1..V6` unchanged |
+| Regime 2: Electrode Reversals | `swap_la_ll` | `I <-> II`, `III -> -III`, `aVL <-> aVF`, `aVR` & `V1..V6` unchanged |
+| Regime 2: Electrode Reversals | `swap_ra_ll` | `I -> -III`, `II -> -II`, `III -> -I`, `aVR <-> aVF`, `aVL` & `V1..V6` unchanged |
+| Regime 2: Electrode Reversals | `swap_v1_v2` | Precordial chest-lead swap (`V1 <-> V2`) |
 
-Derived directly from limb electrode potentials `(\phi_RA, \phi_LA, \phi_LL)` and
-Wilson's Central Terminal `WCT = (\phi_RA + \phi_LA + \phi_LL) / 3` (which is
-symmetric under all limb permutations, leaving `V1..V6` unchanged):
+## API Overview
 
-| Function | Transform |
-| --- | --- |
-| `swap_la_ra(x)` | `I -> -I`, `II <-> III`, `aVR <-> aVL`, `aVF` & `V1..V6` unchanged |
-| `swap_la_ll(x)` | `I <-> II`, `III -> -III`, `aVL <-> aVF`, `aVR` & `V1..V6` unchanged |
-| `swap_ra_ll(x)` | `I -> -III`, `II -> -II`, `III -> -I`, `aVR <-> aVF`, `aVL` & `V1..V6` unchanged |
-| `swap_precordial(x, lead_a="V1", lead_b="V2")` | Swaps any two precordial leads (`V1..V6`) |
+- **`reversals.py`**: Exact Einthoven linear-algebra limb reversals (`swap_la_ra`, `swap_la_ll`, `swap_ra_ll`) derived from limb potentials and symmetric Wilson's Central Terminal (`WCT`), plus `swap_precordial(x, lead_a="V1", lead_b="V2")`.
+- **`hardware.py`**: Pure NumPy/SciPy fault transforms (`bandpass_filter`, `aha_diagnostic_filter`, `bedside_monitor_filter`, `edge_ai_filter`, `downsample_reconstruct`, `adc_quantize`, `mains_hum`, `baseline_wander`). Deterministic via `seed` and preserves `(12, T)` shape and floating-point dtype (`float32`/`float64`).
+- **`presets.py`**: `BENCHMARK_SUITE` (19 entries) and `apply_fault(x, fault_name, seed=0)`.
 
-### `hardware.py` — Clinic hardware, filter, and noise faults
+## Citation
 
-- `bandpass_filter(x, fs=500, lowcut=0.5, highcut=40.0, order=2, zero_phase=False)` — Butterworth SOS filter supporting causal (`sosfilt`) and zero-phase (`sosfiltfilt`) modes
-- Named filter helpers: `aha_diagnostic_filter` (0.05–150 Hz), `bedside_monitor_filter` (0.5–40 Hz), `edge_ai_filter` (0.5–50 Hz)
-- `downsample_reconstruct(x, orig_fs=500, target_fs=100)` — anti-aliased polyphase resampling down and back, preserving exact length `T`
-- `adc_quantize(x, bits=8, clip_mv=5.0)` — symmetric rail clipping at `±clip_mv` with uniform `2**bits` quantization
-- `mains_hum(x, fs=500, freq=50.0, snr_db=10.0, seed=0)` — 50 Hz / 60 Hz powerline hum calibrated to exact per-lead SNR (dB)
-- `baseline_wander(x, fs=500, snr_db=5.0, seed=0)` — multi-sinusoid respiratory drift (0.15–0.35 Hz) calibrated to exact per-lead SNR (dB)
+If you use `ecg-hw-stress` in your research, please cite it using [CITATION.cff](CITATION.cff) or the BibTeX entry below (replace the placeholder DOI once archived on Zenodo):
 
-### `presets.py` — `BENCHMARK_SUITE` (19 entries)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
 
-Covers `clean`, `swap_la_ra`, `swap_la_ll`, `swap_ra_ll`, `swap_v1_v2`,
-causal & zero-phase `0.5–40 Hz` monitor and `0.5–50 Hz` edge-AI filters,
-`100 Hz` & `50 Hz` downsampling, `8-bit` & `6-bit` ADC quantization,
-`50 Hz` mains hum (`10 / 0 / -5 dB`), and baseline wander (`5 / 0 / -5 dB`).
+```bibtex
+@software{basha2026ecghwstress,
+  author  = {Basha, Shaik Amanath},
+  title   = {ecg-hw-stress},
+  version = {0.1.0},
+  year    = {2026},
+  url     = {https://github.com/Kyoto0-0/ecg-hw-stress},
+  doi     = {10.5281/zenodo.XXXXXXX}
+}
+```
+
+## License
+
+Released under the [MIT License](LICENSE).
