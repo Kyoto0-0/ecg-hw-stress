@@ -1,6 +1,6 @@
 # ecg-hw-stress
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)]([https://doi.org/10.5281/zenodo.XXXXXXX](https://doi.org/10.5281/zenodo.25637028))
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25637028.svg)](https://doi.org/10.5281/zenodo.25637028)
 
 `ecg-hw-stress` benchmarks 12-lead ECG models across 19 physically grounded acquisition/hardware faults and exact Einthoven electrode reversals on `(12, T)` millivolt arrays in PTB-XL lead order (`[I, II, III, aVR, aVL, aVF, V1, V2, V3, V4, V5, V6]`, `fs=500 Hz`).
 
@@ -60,9 +60,9 @@ results = {name: apply_fault(ecg, name, seed=0) for name in BENCHMARK_SUITE}
 
 ## Citation
 
-If you use `ecg-hw-stress` in your research, please cite it using [CITATION.cff](CITATION.cff) or the BibTeX entry below (replace the placeholder DOI once archived on Zenodo):
+If you use `ecg-hw-stress` in your research, please cite it using [CITATION.cff](CITATION.cff) or the BibTeX entry below:
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25637028.svg)](https://doi.org/10.5281/zenodo.25637028)
 
 ```bibtex
 @software{basha2026ecghwstress,
@@ -71,7 +71,7 @@ If you use `ecg-hw-stress` in your research, please cite it using [CITATION.cff]
   version = {0.1.0},
   year    = {2026},
   url     = {https://github.com/Kyoto0-0/ecg-hw-stress},
-  doi     = {10.5281/zenodo.XXXXXXX}
+  doi     = {10.5281/zenodo.25637028}
 }
 ```
 

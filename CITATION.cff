@@ -4,6 +4,7 @@ title: "ecg-hw-stress"
 type: software
 version: "0.1.0"
 date-released: 2026-12-25
+doi: "10.5281/zenodo.25637028"
 license: MIT
 repository-code: "https://github.com/Kyoto0-0/ecg-hw-stress"
 url: "https://github.com/Kyoto0-0/ecg-hw-stress"
