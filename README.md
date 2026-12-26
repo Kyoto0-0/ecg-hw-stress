@@ -73,7 +73,7 @@ If you use `ecg-hw-stress` in your research, please cite it using [CITATION.cff]
 @software{basha2026ecghwstress,
   author  = {Basha, Shaik Amanath},
   title   = {ecg-hw-stress},
-  version = {0.1.0},
+  version = {0.1.1},
   year    = {2026},
   url     = {https://github.com/Kyoto0-0/ecg-hw-stress},
   doi     = {10.5281/zenodo.25637028}

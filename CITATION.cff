@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use ecg-hw-stress in your research, please cite it using the metadata below."
 title: "ecg-hw-stress"
 type: software
-version: "0.1.0"
-date-released: 2026-12-25
+version: "0.1.1"
+date-released: 2026-12-26
 doi: "10.5281/zenodo.25637028"
 license: MIT
 repository-code: "https://github.com/Kyoto0-0/ecg-hw-stress"
