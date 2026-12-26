@@ -58,6 +58,10 @@ results = {name: apply_fault(ecg, name, seed=0) for name in BENCHMARK_SUITE}
 - **`hardware.py`**: Pure NumPy/SciPy fault transforms (`bandpass_filter`, `aha_diagnostic_filter`, `bedside_monitor_filter`, `edge_ai_filter`, `downsample_reconstruct`, `adc_quantize`, `mains_hum`, `baseline_wander`). Deterministic via `seed` and preserves `(12, T)` shape and floating-point dtype (`float32`/`float64`).
 - **`presets.py`**: `BENCHMARK_SUITE` (19 entries) and `apply_fault(x, fault_name, seed=0)`.
 
+## Reproducibility
+
+The full training, evaluation, statistical analysis, and figure-generation notebook used for the accompanying benchmark study is archived at [notebooks/benchmark_training_and_eval.ipynb](notebooks/benchmark_training_and_eval.ipynb).
+
 ## Citation
 
 If you use `ecg-hw-stress` in your research, please cite it using [CITATION.cff](CITATION.cff) or the BibTeX entry below:
