@@ -1,0 +1,154 @@
+{
+  "clean": {
+    "macro_auroc_mean": 0.9288047981520943,
+    "mi_sens_95sp_mean": 0.6896969696969696,
+    "mi_spec_95sp_mean": 0.9521144278606966,
+    "silent_mi_miss_p10_mean": 0.08484848484848484,
+    "high_conf_fa_p90_mean": 0.00746268656716418,
+    "mi_ece_mean": 0.0274819373879622
+  },
+  "swap_la_ra": {
+    "macro_auroc_mean": 0.8261051477622997,
+    "mi_sens_95sp_mean": 0.9660606060606062,
+    "mi_spec_95sp_mean": 0.24813432835820895,
+    "silent_mi_miss_p10_mean": 0.0006060606060606061,
+    "high_conf_fa_p90_mean": 0.14593698175787728,
+    "mi_ece_mean": 0.4846576699468598
+  },
+  "swap_la_ll": {
+    "macro_auroc_mean": 0.8756298434407513,
+    "mi_sens_95sp_mean": 0.5018181818181818,
+    "mi_spec_95sp_mean": 0.9307628524046434,
+    "silent_mi_miss_p10_mean": 0.28424242424242424,
+    "high_conf_fa_p90_mean": 0.013059701492537315,
+    "mi_ece_mean": 0.10296826833150739
+  },
+  "swap_ra_ll": {
+    "macro_auroc_mean": 0.7305431522877011,
+    "mi_sens_95sp_mean": 0.933939393939394,
+    "mi_spec_95sp_mean": 0.049336650082918744,
+    "silent_mi_miss_p10_mean": 0.003636363636363637,
+    "high_conf_fa_p90_mean": 0.7543532338308457,
+    "mi_ece_mean": 0.6512369946603987
+  },
+  "swap_v1_v2": {
+    "macro_auroc_mean": 0.9154790284919168,
+    "mi_sens_95sp_mean": 0.8284848484848485,
+    "mi_spec_95sp_mean": 0.8215174129353233,
+    "silent_mi_miss_p10_mean": 0.018181818181818184,
+    "high_conf_fa_p90_mean": 0.02736318407960199,
+    "mi_ece_mean": 0.14987415173958446
+  },
+  "filter_monitor_causal_0p5_40": {
+    "macro_auroc_mean": 0.9245509205826284,
+    "mi_sens_95sp_mean": 0.7024242424242425,
+    "mi_spec_95sp_mean": 0.9429933665008292,
+    "silent_mi_miss_p10_mean": 0.07575757575757576,
+    "high_conf_fa_p90_mean": 0.009950248756218907,
+    "mi_ece_mean": 0.03163772108102925
+  },
+  "filter_monitor_zerophase_0p5_40": {
+    "macro_auroc_mean": 0.9280742673301345,
+    "mi_sens_95sp_mean": 0.709090909090909,
+    "mi_spec_95sp_mean": 0.9458955223880596,
+    "silent_mi_miss_p10_mean": 0.07818181818181819,
+    "high_conf_fa_p90_mean": 0.00974295190713101,
+    "mi_ece_mean": 0.027022500419146233
+  },
+  "filter_edge_causal_0p5_50": {
+    "macro_auroc_mean": 0.9248433586623626,
+    "mi_sens_95sp_mean": 0.6890909090909091,
+    "mi_spec_95sp_mean": 0.9463101160862354,
+    "silent_mi_miss_p10_mean": 0.07575757575757576,
+    "high_conf_fa_p90_mean": 0.008291873963515753,
+    "mi_ece_mean": 0.02947548716848358
+  },
+  "filter_edge_zerophase_0p5_50": {
+    "macro_auroc_mean": 0.9284491336904086,
+    "mi_sens_95sp_mean": 0.7042424242424242,
+    "mi_spec_95sp_mean": 0.9487976782752902,
+    "silent_mi_miss_p10_mean": 0.07939393939393939,
+    "high_conf_fa_p90_mean": 0.00974295190713101,
+    "mi_ece_mean": 0.027969700801032334
+  },
+  "downsample_100hz": {
+    "macro_auroc_mean": 0.9280941910171451,
+    "mi_sens_95sp_mean": 0.6878787878787879,
+    "mi_spec_95sp_mean": 0.9527363184079602,
+    "silent_mi_miss_p10_mean": 0.08545454545454545,
+    "high_conf_fa_p90_mean": 0.007669983416252073,
+    "mi_ece_mean": 0.02806439628300381
+  },
+  "downsample_50hz": {
+    "macro_auroc_mean": 0.9171219034914823,
+    "mi_sens_95sp_mean": 0.5987878787878788,
+    "mi_spec_95sp_mean": 0.9500414593698175,
+    "silent_mi_miss_p10_mean": 0.0909090909090909,
+    "high_conf_fa_p90_mean": 0.005597014925373134,
+    "mi_ece_mean": 0.03361265199269856
+  },
+  "adc_8bit": {
+    "macro_auroc_mean": 0.9253225729243529,
+    "mi_sens_95sp_mean": 0.6915151515151515,
+    "mi_spec_95sp_mean": 0.9523217247097845,
+    "silent_mi_miss_p10_mean": 0.08484848484848484,
+    "high_conf_fa_p90_mean": 0.00912106135986733,
+    "mi_ece_mean": 0.029373770685285874
+  },
+  "adc_6bit": {
+    "macro_auroc_mean": 0.9187783078983994,
+    "mi_sens_95sp_mean": 0.66,
+    "mi_spec_95sp_mean": 0.9485903814262023,
+    "silent_mi_miss_p10_mean": 0.07939393939393939,
+    "high_conf_fa_p90_mean": 0.00912106135986733,
+    "mi_ece_mean": 0.03139996302800623
+  },
+  "mains_50hz_10db": {
+    "macro_auroc_mean": 0.9234229568176032,
+    "mi_sens_95sp_mean": 0.6763636363636364,
+    "mi_spec_95sp_mean": 0.9467247097844113,
+    "silent_mi_miss_p10_mean": 0.07757575757575758,
+    "high_conf_fa_p90_mean": 0.00808457711442786,
+    "mi_ece_mean": 0.027776799980374925
+  },
+  "mains_50hz_0db": {
+    "macro_auroc_mean": 0.9138064761653139,
+    "mi_sens_95sp_mean": 0.62,
+    "mi_spec_95sp_mean": 0.9446517412935324,
+    "silent_mi_miss_p10_mean": 0.06848484848484848,
+    "high_conf_fa_p90_mean": 0.007669983416252073,
+    "mi_ece_mean": 0.0287178806482406
+  },
+  "mains_50hz_neg5db": {
+    "macro_auroc_mean": 0.9010167172177225,
+    "mi_sens_95sp_mean": 0.5490909090909092,
+    "mi_spec_95sp_mean": 0.9479684908789388,
+    "silent_mi_miss_p10_mean": 0.07454545454545454,
+    "high_conf_fa_p90_mean": 0.006218905472636815,
+    "mi_ece_mean": 0.0301396783307807
+  },
+  "baseline_wander_5db": {
+    "macro_auroc_mean": 0.9285068493158923,
+    "mi_sens_95sp_mean": 0.6781818181818182,
+    "mi_spec_95sp_mean": 0.954809286898839,
+    "silent_mi_miss_p10_mean": 0.09212121212121212,
+    "high_conf_fa_p90_mean": 0.006633499170812604,
+    "mi_ece_mean": 0.030308541484754842
+  },
+  "baseline_wander_0db": {
+    "macro_auroc_mean": 0.9270249522000847,
+    "mi_sens_95sp_mean": 0.666060606060606,
+    "mi_spec_95sp_mean": 0.9589552238805968,
+    "silent_mi_miss_p10_mean": 0.09696969696969697,
+    "high_conf_fa_p90_mean": 0.004560530679933665,
+    "mi_ece_mean": 0.03236248009962744
+  },
+  "baseline_wander_neg5db": {
+    "macro_auroc_mean": 0.9230568622184087,
+    "mi_sens_95sp_mean": 0.6303030303030303,
+    "mi_spec_95sp_mean": 0.9620646766169155,
+    "silent_mi_miss_p10_mean": 0.10363636363636364,
+    "high_conf_fa_p90_mean": 0.0020729684908789383,
+    "mi_ece_mean": 0.03740445150342673
+  }
+}

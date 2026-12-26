@@ -1,0 +1,61 @@
+model,fault,subgroup,n_mi,mi_sens
+ecgfounder,clean,Sex=0 (Male),297,0.7362514029180697
+ecgfounder,clean,Sex=1 (Female),253,0.6469038208168643
+ecgfounder,clean,Age under 60,120,0.5805555555555556
+ecgfounder,clean,Age 60 or older,415,0.7253012048192771
+ecgfounder,swap_la_ll,Sex=0 (Male),297,0.49607182940516276
+ecgfounder,swap_la_ll,Sex=1 (Female),253,0.49934123847167317
+ecgfounder,swap_la_ll,Age under 60,120,0.41111111111111115
+ecgfounder,swap_la_ll,Age 60 or older,415,0.5188755020080321
+ecgfounder,filter_monitor_causal_0p5_40,Sex=0 (Male),297,0.8989898989898991
+ecgfounder,filter_monitor_causal_0p5_40,Sex=1 (Female),253,0.8036890645586298
+ecgfounder,filter_monitor_causal_0p5_40,Age under 60,120,0.7888888888888888
+ecgfounder,filter_monitor_causal_0p5_40,Age 60 or older,415,0.8738955823293173
+ecgfounder,mains_50hz_neg5db,Sex=0 (Male),297,0.38608305274971944
+ecgfounder,mains_50hz_neg5db,Sex=1 (Female),253,0.3649538866930171
+ecgfounder,mains_50hz_neg5db,Age under 60,120,0.2722222222222222
+ecgfounder,mains_50hz_neg5db,Age 60 or older,415,0.40642570281124496
+ecgfounder,baseline_wander_neg5db,Sex=0 (Male),297,0.5791245791245792
+ecgfounder,baseline_wander_neg5db,Sex=1 (Female),253,0.5151515151515152
+ecgfounder,baseline_wander_neg5db,Age under 60,120,0.4138888888888889
+ecgfounder,baseline_wander_neg5db,Age 60 or older,415,0.58714859437751
+hubert_ecg,clean,Sex=0 (Male),297,0.6576879910213244
+hubert_ecg,clean,Sex=1 (Female),253,0.5823451910408431
+hubert_ecg,clean,Age under 60,120,0.5333333333333333
+hubert_ecg,clean,Age 60 or older,415,0.6497991967871486
+hubert_ecg,swap_la_ll,Sex=0 (Male),297,0.4927048260381594
+hubert_ecg,swap_la_ll,Sex=1 (Female),253,0.47167325428194995
+hubert_ecg,swap_la_ll,Age under 60,120,0.4055555555555555
+hubert_ecg,swap_la_ll,Age 60 or older,415,0.5036144578313253
+hubert_ecg,filter_monitor_causal_0p5_40,Sex=0 (Male),297,0.7396184062850729
+hubert_ecg,filter_monitor_causal_0p5_40,Sex=1 (Female),253,0.689064558629776
+hubert_ecg,filter_monitor_causal_0p5_40,Age under 60,120,0.6416666666666667
+hubert_ecg,filter_monitor_causal_0p5_40,Age 60 or older,415,0.7373493975903614
+hubert_ecg,mains_50hz_neg5db,Sex=0 (Male),297,0.6498316498316498
+hubert_ecg,mains_50hz_neg5db,Sex=1 (Female),253,0.61133069828722
+hubert_ecg,mains_50hz_neg5db,Age under 60,120,0.6027777777777777
+hubert_ecg,mains_50hz_neg5db,Age 60 or older,415,0.6393574297188754
+hubert_ecg,baseline_wander_neg5db,Sex=0 (Male),297,0.6105499438832772
+hubert_ecg,baseline_wander_neg5db,Sex=1 (Female),253,0.5757575757575758
+hubert_ecg,baseline_wander_neg5db,Age under 60,120,0.5138888888888888
+hubert_ecg,baseline_wander_neg5db,Age 60 or older,415,0.6192771084337348
+ecgfounder_hw_aug,clean,Sex=0 (Male),297,0.745230078563412
+ecgfounder_hw_aug,clean,Sex=1 (Female),253,0.6245059288537549
+ecgfounder_hw_aug,clean,Age under 60,120,0.6083333333333334
+ecgfounder_hw_aug,clean,Age 60 or older,415,0.7092369477911648
+ecgfounder_hw_aug,swap_la_ll,Sex=0 (Male),297,0.5084175084175084
+ecgfounder_hw_aug,swap_la_ll,Sex=1 (Female),253,0.49407114624505927
+ecgfounder_hw_aug,swap_la_ll,Age under 60,120,0.4305555555555556
+ecgfounder_hw_aug,swap_la_ll,Age 60 or older,415,0.5188755020080321
+ecgfounder_hw_aug,filter_monitor_causal_0p5_40,Sex=0 (Male),297,0.7542087542087542
+ecgfounder_hw_aug,filter_monitor_causal_0p5_40,Sex=1 (Female),253,0.6416337285902504
+ecgfounder_hw_aug,filter_monitor_causal_0p5_40,Age under 60,120,0.5750000000000001
+ecgfounder_hw_aug,filter_monitor_causal_0p5_40,Age 60 or older,415,0.7333333333333334
+ecgfounder_hw_aug,mains_50hz_neg5db,Sex=0 (Male),297,0.5780022446689114
+ecgfounder_hw_aug,mains_50hz_neg5db,Sex=1 (Female),253,0.5151515151515151
+ecgfounder_hw_aug,mains_50hz_neg5db,Age under 60,120,0.5
+ecgfounder_hw_aug,mains_50hz_neg5db,Age 60 or older,415,0.5598393574297188
+ecgfounder_hw_aug,baseline_wander_neg5db,Sex=0 (Male),297,0.6722783389450057
+ecgfounder_hw_aug,baseline_wander_neg5db,Sex=1 (Female),253,0.5810276679841896
+ecgfounder_hw_aug,baseline_wander_neg5db,Age under 60,120,0.5055555555555556
+ecgfounder_hw_aug,baseline_wander_neg5db,Age 60 or older,415,0.6634538152610442

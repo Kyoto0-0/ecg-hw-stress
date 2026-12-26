@@ -60,7 +60,8 @@ results = {name: apply_fault(ecg, name, seed=0) for name in BENCHMARK_SUITE}
 
 ## Reproducibility
 
-The full training, evaluation, statistical analysis, and figure-generation notebook used for the accompanying benchmark study is archived at [notebooks/benchmark_training_and_eval.ipynb](notebooks/benchmark_training_and_eval.ipynb).
+- Full training, evaluation, statistical analysis, and figure-generation notebook: [notebooks/benchmark_training_and_eval.ipynb](notebooks/benchmark_training_and_eval.ipynb).
+- Aggregated benchmark CSVs, bootstrap CIs, demographic tables, and per-model summary JSONs: [results/](results/) (`results/analysis/` and `results/models/<model>/summary_preview.json`).
 
 ## Citation
 
