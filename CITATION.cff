@@ -16,6 +16,6 @@ keywords:
   - calibration
   - benchmark
 authors:
-  - given-names: "Shaik Amanath"
-    family-names: "Basha"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: "Shaik"
+    given-names: "Amanath Basha"
+    orcid: "https://orcid.org/0009-0000-7176-9114"
